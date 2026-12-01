@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="KubeSage animated banner">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0f1e"/>
+      <stop offset="55%" stop-color="#0d1b3e"/>
+      <stop offset="100%" stop-color="#0a3a4a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .title { font: bold 84px ui-sans-serif, system-ui, sans-serif; fill: #e6f1ff; }
+      .sub { font: 500 30px ui-sans-serif, system-ui, sans-serif; fill: #8fb6d9; }
+      .scan { animation: scan 3.2s ease-in-out infinite; }
+      @keyframes scan { 0%{transform:translateY(0)} 50%{transform:translateY(180px)} 100%{transform:translateY(0)} }
+      .pulse { animation: pulse 2.4s ease-in-out infinite; transform-origin:center; }
+      @keyframes pulse { 0%,100%{opacity:.55; transform:scale(1)} 50%{opacity:1; transform:scale(1.06)} }
+      .blink { animation: blink 1s steps(1) infinite; }
+      @keyframes blink { 50%{opacity:0} }
+      .draw { stroke-dasharray: 600; stroke-dashoffset: 600; animation: draw 2.4s ease forwards; }
+      @keyframes draw { to { stroke-dashoffset: 0; } }
+    </style>
+  </defs>
+
+  <rect width="1200" height="300" fill="url(#bg)"/>
+  <!-- grid -->
+  <g stroke="#123a5e" stroke-width="1" opacity="0.4">
+    <path d="M0 60H1200M0 120H1200M0 180H1200M0 240H1200M120 0V300M240 0V300M360 0V300M480 0V300M600 0V300M720 0V300M840 0V300M960 0V300M1080 0V300"/>
+  </g>
+  <!-- animated scan line -->
+  <rect class="scan" x="0" y="0" width="1200" height="3" fill="url(#accent)" filter="url(#glow)" opacity="0.8"/>
+
+  <!-- Kubernetes hexagon logo -->
+  <g transform="translate(95,150)">
+    <polygon class="pulse" points="0,-44 38,-22 38,22 0,44 -38,22 -38,-22" fill="none" stroke="url(#accent)" stroke-width="5" filter="url(#glow)"/>
+    <circle cx="0" cy="0" r="7" fill="#22d3ee"/>
+    <path class="draw" d="M0,-22 L0,22 M-19,-11 L19,11 M19,-11 L-19,11" stroke="#22d3ee" stroke-width="2.5" fill="none" opacity="0.85"/>
+  </g>
+
+  <text class="title" x="175" y="135">KubeSage</text>
+  <text class="sub" x="178" y="180"><tspan fill="#22d3ee">kubectl explain-error</tspan> · root cause + exact fix in plain English</text>
+
+  <!-- animated chips -->
+  <g font-family="ui-monospace, monospace" font-size="18">
+    <g class="pulse"><rect x="178" y="210" width="150" height="34" rx="8" fill="#0d3b66"/><text x="194" y="233" fill="#7dd3fc">112 rules</text></g>
+    <g class="pulse" style="animation-delay:.3s"><rect x="342" y="210" width="130" height="34" rx="8" fill="#0d3b66"/><text x="358" y="233" fill="#7dd3fc">offline</text></g>
+    <g class="pulse" style="animation-delay:.6s"><rect x="486" y="210" width="150" height="34" rx="8" fill="#0d3b66"/><text x="502" y="233" fill="#7dd3fc">kube-rs</text></g>
+    <g class="pulse" style="animation-delay:.9s"><rect x="650" y="210" width="120" height="34" rx="8" fill="#0d3b66"/><text x="666" y="233" fill="#7dd3fc">MIT</text></g>
+  </g>
+
+  <!-- typing cursor -->
+  <text class="blink" x="790" y="233" font-family="ui-monospace,monospace" font-size="22" fill="#22d3ee">█</text>
+</svg>

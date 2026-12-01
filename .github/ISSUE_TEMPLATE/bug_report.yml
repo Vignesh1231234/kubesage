@@ -1,0 +1,25 @@
+name: Bug report
+description: Something isn't working
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Paste the Kubernetes error and KubeSage output.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: "kubectl ... | kubesage why"
+  - type: input
+    id: version
+    attributes:
+      label: KubeSage version
+      placeholder: "kubesage --version"
+  - type: input
+    id: os
+    attributes:
+      label: OS / kubectl / cluster

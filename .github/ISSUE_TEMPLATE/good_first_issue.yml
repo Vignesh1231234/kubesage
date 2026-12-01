@@ -1,0 +1,14 @@
+name: Good first issue
+description: Curated entry point for new contributors
+labels: ["good first issue"]
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: Task
+    validations:
+      required: true
+  - type: textarea
+    id: hint
+    attributes:
+      label: Hints / files to touch

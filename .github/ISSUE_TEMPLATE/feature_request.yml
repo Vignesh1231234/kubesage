@@ -1,0 +1,15 @@
+name: Feature request
+description: Suggest an improvement or a new rule
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example Kubernetes error / rule
+      description: If requesting a new rule, paste a real error string + expected fix.

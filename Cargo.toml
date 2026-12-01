@@ -1,0 +1,45 @@
+[package]
+name = "kubesage"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.74"
+description = "kubectl explain-error: paste or pipe any Kubernetes error and get the root cause and exact fix in plain English."
+license = "MIT"
+keywords = ["kubernetes", "kubectl", "cli", "devops", "sre"]
+categories = ["command-line-utilities", "development-tools"]
+repository = "https://github.com/Vignesh1231234/kubesage"
+
+[[bin]]
+name = "kubesage"
+path = "src/main.rs"
+
+[lib]
+name = "kubesage"
+path = "src/lib.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive", "std"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+anyhow = "1"
+thiserror = "1"
+regex = "1"
+owo-colors = "4"
+comfy-table = "7"
+console = "0.15"
+tokio = { version = "1.53.3", features = ["full"] }
+kube = { version = "0.88.1", features = ["runtime", "client", "rustls-tls"] }
+k8s-openapi = { version = "0.21", features = ["v1_29"] }
+ratatui = "0.29.0"
+crossterm = "0.29.0"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+
+[profile.release]
+strip = true
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+
+
+

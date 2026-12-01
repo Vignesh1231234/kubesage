@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" width="900" height="460" role="img" aria-label="KubeSage animated terminal demo">
+  <defs>
+    <style>
+      .ln { font: 15px ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .grow { opacity: 0; animation: grow .6s ease forwards; }
+      @keyframes grow { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+      .cursor { animation: blink 1s steps(1) infinite; }
+      @keyframes blink { 50% { opacity: 0; } }
+      .spin { animation: spin 1s linear infinite; transform-origin: center; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+  </defs>
+
+  <rect width="900" height="460" rx="12" fill="#0a0f1e"/>
+  <rect width="900" height="40" rx="12" fill="#141b2d"/>
+  <rect y="28" width="900" height="14" fill="#141b2d"/>
+  <circle cx="22" cy="20" r="7" fill="#ff5f57"/><circle cx="44" cy="20" r="7" fill="#febc2e"/><circle cx="66" cy="20" r="7" fill="#28c840"/>
+  <text x="450" y="26" text-anchor="middle" font-family="ui-monospace,monospace" font-size="13" fill="#6b7a99">kubesage — zsh</text>
+
+  <g class="ln">
+    <text x="18" y="70" fill="#7dd3fc">$</text>
+    <text x="36" y="70" fill="#e6f1ff" id="cmd">kubesage why 'pod web-1 OOMKilled exit code 137'</text>
+    <text x="36" y="70" fill="#22d3ee" class="cursor" dx="560">█</text>
+
+    <!-- result table -->
+    <g class="grow" style="animation-delay:.7s">
+      <rect x="14" y="86" width="872" height="30" rx="4" fill="#11203a"/>
+      <text x="24" y="106" fill="#22d3ee">RULE</text>
+      <text x="150" y="106" fill="#22d3ee">TITLE</text>
+      <text x="430" y="106" fill="#22d3ee">CONFIDENCE</text>
+      <text x="620" y="106" fill="#22d3ee">CATEGORY</text>
+    </g>
+    <g class="grow" style="animation-delay:.9s">
+      <text x="24" y="132" fill="#38bdf8">OOMKILLED</text>
+      <text x="150" y="132" fill="#e6f1ff">OOMKilled</text>
+      <text x="430" y="132" fill="#28c840">97%</text>
+      <text x="620" y="132" fill="#8fb6d9">resources</text>
+    </g>
+    <g class="grow" style="animation-delay:1.05s">
+      <text x="24" y="156" fill="#38bdf8">CGROUP_OOM</text>
+      <text x="150" y="156" fill="#e6f1ff">cgroup OOM</text>
+      <text x="430" y="156" fill="#febc2e">87%</text>
+      <text x="620" y="156" fill="#8fb6d9">resources</text>
+    </g>
+
+    <!-- root cause tree -->
+    <g class="grow" style="animation-delay:1.3s">
+      <text x="24" y="200" fill="#22d3ee">root cause</text>
+      <text x="24" y="222" fill="#cdd9ee">container killed because it exceeded memory limit (or node pressure)</text>
+    </g>
+    <g class="grow" style="animation-delay:1.5s">
+      <text x="24" y="252" fill="#22d3ee">fix</text>
+      <text x="24" y="274" fill="#cdd9ee">1. Raise memory limits/requests</text>
+      <text x="24" y="294" fill="#cdd9ee">2. Profile usage; fix leaks</text>
+      <text x="24" y="314" fill="#cdd9ee">3. Check node memory pressure</text>
+    </g>
+    <g class="grow" style="animation-delay:1.7s">
+      <text x="24" y="344" fill="#28c840">copy-paste kubectl</text>
+      <rect x="14" y="354" width="872" height="46" rx="6" fill="#0d1b2e" stroke="#1e3a5f"/>
+      <text x="26" y="376" fill="#7dd3fc">kubectl top pod web-1 -n default</text>
+      <text x="26" y="394" fill="#7dd3fc">kubectl describe pod web-1 -n default</text>
+    </g>
+    <g class="grow" style="animation-delay:1.9s">
+      <text x="24" y="430" fill="#22d3ee">$</text>
+      <text class="cursor" x="44" y="430" fill="#22d3ee">█</text>
+    </g>
+  </g>
+</svg>
