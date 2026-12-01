@@ -1,5 +1,6 @@
 //! Unit + integration tests for the offline rule engine.
 
+use kubesage::output::{render_details, render_table};
 use kubesage::{diagnose, rules::rules, Matcher};
 
 #[test]
@@ -82,6 +83,20 @@ fn results_sorted_by_confidence_desc() {
 }
 
 #[test]
-fn at_least_20_builtin_rules() {
-    assert!(rules().len() >= 20);
+fn at_least_112_builtin_rules() {
+    assert!(rules().len() >= 112);
+}
+
+#[test]
+fn plain_output_contains_no_ansi_escapes() {
+    let rs = rules();
+    let d = diagnose("pod web-1 OOMKilled exit code 137", &rs);
+    let table = render_table(&d, false);
+    let details = render_details(&d, false);
+    assert!(!table.contains('\x1b'), "--no-color table leaked ANSI");
+    assert!(!details.contains('\x1b'), "--no-color details leaked ANSI");
+    assert!(
+        render_details(&d, true).contains('\x1b'),
+        "color output must be colored"
+    );
 }

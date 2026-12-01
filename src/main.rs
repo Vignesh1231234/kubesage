@@ -35,7 +35,7 @@ fn run(cli: Cli) -> Result<(), KubesageError> {
         Commands::Why { error } => {
             let text = get_input(error)?;
             let diags = diagnose(&text, &known);
-            emit(&mut out, cli.format, &diags)?;
+            emit(&mut out, cli.format, &diags, !cli.no_color)?;
             // Stage 5: optional provider-agnostic LLM augmentation (offline rules always run first).
             if let Some(cfg) = kubesage::llm::LlmConfig::from_env() {
                 let hints = render_json(&diags);
@@ -69,7 +69,7 @@ fn run(cli: Cli) -> Result<(), KubesageError> {
             let diags = rt.block_on(kubesage::kube::diagnose_pod(
                 &name, &namespace, &known, &fallback,
             ))?;
-            emit(&mut out, cli.format, &diags)?;
+            emit(&mut out, cli.format, &diags, !cli.no_color)?;
         }
         Commands::Scan => {
             // Stage 3: cluster-wide health. Offline-first; falls back to piped kubectl.
@@ -77,7 +77,7 @@ fn run(cli: Cli) -> Result<(), KubesageError> {
             let rt = tokio::runtime::Runtime::new()
                 .map_err(|e| KubesageError::KubeConnection(e.to_string()))?;
             let diags = rt.block_on(kubesage::kube::scan_cluster(None, &known, &fallback))?;
-            emit(&mut out, cli.format, &diags)?;
+            emit(&mut out, cli.format, &diags, !cli.no_color)?;
         }
         Commands::Fix { error, dry_run } => {
             let _ = dry_run; // kubesage never executes fixes.
@@ -86,9 +86,13 @@ fn run(cli: Cli) -> Result<(), KubesageError> {
             match cli.format {
                 Format::Json => writeln!(out, "{}", render_json(&diags)).ok(),
                 _ => {
+                    // Order-preserving dedupe: multiple matched rules often share fixes.
+                    let mut seen = std::collections::HashSet::new();
                     for d in &diags {
                         for k in &d.kubectl_fix {
-                            writeln!(out, "{k}").ok();
+                            if seen.insert(k.clone()) {
+                                writeln!(out, "{k}").ok();
+                            }
                         }
                     }
                     None
@@ -115,13 +119,14 @@ fn emit(
     out: &mut dyn Write,
     format: Format,
     diags: &[kubesage::Diagnosis],
+    color: bool,
 ) -> Result<(), KubesageError> {
     match format {
         Format::Json => writeln!(out, "{}", render_json(diags)).ok(),
         Format::Markdown => writeln!(out, "{}", render_markdown(diags)).ok(),
         Format::Pretty => {
-            writeln!(out, "{}", render_table(diags)).ok();
-            writeln!(out, "{}", render_details(diags)).ok();
+            writeln!(out, "{}", render_table(diags, color)).ok();
+            writeln!(out, "{}", render_details(diags, color)).ok();
             None
         }
     };

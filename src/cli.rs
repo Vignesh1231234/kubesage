@@ -38,7 +38,7 @@ pub enum Commands {
         error: Option<String>,
     },
 
-    /// Diagnose a live Kubernetes resource (Stage 2: kube-rs). Currently diagnoses piped `kubectl describe/logs` text.
+    /// Diagnose a live resource with kube-rs (or pipe `kubectl describe` output).
     Diagnose {
         /// Resource reference, e.g. `pod/<name>`.
         resource: String,
@@ -50,10 +50,10 @@ pub enum Commands {
         from_stdin: bool,
     },
 
-    /// Cluster-wide health scan (Stage 3). Accepts piped `kubectl get/describe` text for now.
+    /// Cluster-wide health scan with kube-rs (or pipe `kubectl get/describe` text).
     Scan,
 
-    /// Print copy-paste kubectl fixes for a pasted error (safe; --dry-run never mutates).
+    /// Print copy-paste kubectl fixes (safe: kubesage never executes them).
     Fix {
         /// The error text. If omitted, read from stdin.
         error: Option<String>,

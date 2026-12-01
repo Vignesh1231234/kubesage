@@ -1,6 +1,8 @@
 # 🚀 LAUNCH.md — ready-to-post copy
 
-> Fill `assets/banner.png`, `assets/demo.gif`, repo URL, and contact. Post once CI is green.
+> Assets are real: `assets/banner.svg`, `assets/demo.gif`, `assets/demo.mp4`,
+> and `assets/screenshots/`. Repo: https://github.com/Vignesh1231234/kubesage
+> Post once CI is green.
 
 ---
 
@@ -16,12 +18,14 @@ figuring out the real cause and the exact next command.
 
 KubeSage:
 - `kubesage why '<error>'` or pipe `kubectl ... | kubesage why`
-- offline rule engine, 100+ common Kubernetes failure patterns → plain-English root cause + confidence + copy-paste kubectl fix
-- optional provider-agnostic LLM (Ollama/OpenAI-compatible/Anthropic) via env key; no telemetry; works fully local
+- offline rule engine: 112 common Kubernetes failure patterns → plain-English root
+  cause + confidence + copy-paste kubectl fix
+- optional provider-agnostic LLM (Ollama/OpenAI-compatible) via env vars; no telemetry;
+  works fully local; offline rules always run first
 - `kubesage diagnose pod/x`, `kubesage scan`, `kubesage fix --dry-run`, `kubesage tui`
-- single static Rust binary; one-command install (cargo/brew/docker/releases); MIT
+- single static Rust binary; `cargo install --git` today; MIT
 
-Repo: https://github.com/example/kubesage
+Repo: https://github.com/Vignesh1231234/kubesage
 ```
 
 ---
@@ -30,15 +34,26 @@ Repo: https://github.com/example/kubesage
 
 ### r/rust
 **Title:** `KubeSage: a single-static-binary Kubernetes error explainer in Rust (offline rule engine + optional LLM)`
-**Body:** "Built with clap + tokio + kube-rs + ratatui. `kubesage why` is fully offline. 100+ data-driven rules. `#![forbid(unsafe_code)]`, clippy-clean, typed `thiserror`, tests, CI matrix. MIT. Contributions welcome — new rules are data. Repo: ..."
+
+**Body:** "Built with clap + tokio + kube-rs + ratatui. `kubesage why` is fully
+offline. 112 data-driven rules. `#![forbid(unsafe_code)]`, clippy-clean, typed
+`thiserror`, tests, CI matrix. MIT. Contributions welcome — new rules are data.
+Repo: https://github.com/Vignesh1231234/kubesage"
 
 ### r/selfhosted
 **Title:** `Self-hosted 'kubectl explain-error' — no telemetry, fully local, optional local LLM`
-**Body:** "KubeSage runs locally, no data leaves your machine, offline mode touches nothing. Optional LLM can point at your self-hosted Ollama. Single static binary. ..."
+
+**Body:** "KubeSage runs locally; no data leaves your machine, and offline mode
+touches nothing. Optional LLM can point at your self-hosted Ollama. Single static
+binary. 112 rules. MIT. Repo: https://github.com/Vignesh1231234/kubesage"
 
 ### r/devops
-**Title:** `Stop Googling Kubernetes errors — `kubesage why` prints root cause + exact kubectl fix`
-**Body:** "Paste any error. CrashLoopBackOff, ImagePullBackOff, OOMKilled, Pending, FailedMount, RBAC, PVC, probes... Get root cause + confidence + copy-paste kubectl. Works offline. Pipe kubectl output. `kubesage scan` for cluster health. MIT. ..."
+**Title:** `Stop Googling Kubernetes errors — kubesage why prints root cause + exact kubectl fix`
+
+**Body:** "Paste any error. CrashLoopBackOff, ImagePullBackOff, OOMKilled, Pending,
+FailedMount, RBAC, PVC, probes, scheduling, TLS, DNS... Get root cause + confidence
++ copy-paste kubectl. Works offline. Pipe kubectl output. `kubesage scan` for
+cluster health. MIT. Repo: https://github.com/Vignesh1231234/kubesage"
 
 ---
 
@@ -58,23 +73,22 @@ kubectl describe pod x | kubesage why
 🧵
 ```
 ```
-2/ Offline rule engine: 100+ known failures.
+2/ Offline rule engine: 112 known failures across 14 categories.
 CrashLoopBackOff, ImagePullBackOff, OOMKilled, Pending, FailedScheduling,
 Insufficient cpu/memory, Pending PVC, FailedMount, RBAC Forbidden,
 expired token, x509, connection refused, DNS, probe failed,
 CreateContainerConfigError, taints, affinity, Evicted, stuck Terminating,
-CRD missing, quota, Secret/ConfigMap missing, NotReady, CSI... 
+CRD missing, quota, Secret/ConfigMap missing, NotReady, CSI...
 → confidence score + copy-paste kubectl.
 ```
 ```
 3/ No telemetry. No cluster needed for `why`. Fully local.
-Optional provider-agnostic LLM (Ollama/OpenAI/Anthropic) via env key.
+Optional OpenAI-compatible LLM (Ollama/vLLM/llama.cpp/hosted) via env vars.
 
-One command: `cargo install kubesage`
-Static binary / brew / docker / GitHub Releases.
+Install today: cargo install --git https://github.com/Vignesh1231234/kubesage
+Static binary · MIT · #![forbid(unsafe_code)]
 
-MIT · single binary · `#![forbid(unsafe_code)]`
-repo: https://github.com/example/kubesage
+repo: https://github.com/Vignesh1231234/kubesage
 ```
 
 ---
@@ -83,13 +97,20 @@ repo: https://github.com/example/kubesage
 
 **Name:** KubeSage
 **Tagline:** `kubectl explain-error` — root cause + exact fix in plain English.
-**Description:** KubeSage turns any Kubernetes error into a clear root cause and copy-paste `kubectl` fix. Offline-first, no telemetry, single static Rust binary, optional local LLM. Free & MIT.
+**Description:** KubeSage turns any Kubernetes error into a clear root cause and
+copy-paste `kubectl` fix. Offline-first, no telemetry, single static Rust binary,
+optional local LLM. Free & MIT.
 **Categories:** Developer Tools, DevOps, Kubernetes, CLI, Open Source.
-**First comment (maker):** "Hi PH! Built KubeSage for SREs/devs drowning in cryptic kubectl errors. `kubesage why` is instant + offline; `kubesage scan` for cluster health; `kubesage tui`. One-command install; MIT. Would love feedback + rule contributions!"
+**First comment (maker):** "Hi PH! Built KubeSage for SREs/devs drowning in cryptic
+kubectl errors. `kubesage why` is instant + offline; `kubesage scan` for cluster
+health; `kubesage tui`. Install with `cargo install --git`; MIT. Would love
+feedback + rule contributions!"
 
 ---
 
 ## Key links
-- Install: `cargo install kubesage` / brew / docker / Releases
-- Docs: `docs/rules.md`, `docs/llm.md`
-- Contribute: `CONTRIBUTING.md` + `issues/`
+- Repo: https://github.com/Vignesh1231234/kubesage
+- Install: `cargo install --git https://github.com/Vignesh1231234/kubesage`
+- Rules: [`docs/rules.md`](rules.md)
+- LLM: [`docs/llm.md`](llm.md)
+- Contribute: [`CONTRIBUTING.md`](../CONTRIBUTING.md) + [`issues/`](../issues/)
